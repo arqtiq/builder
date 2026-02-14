@@ -1,0 +1,172 @@
+$font-stack: "Kanit", sans-serif
+$font-size-body: 16px
+$font-size-title: 26px
+$font-size-subtitle: 22px
+$font-weight-bold: 500
+$font-weight-regular: 400
+
+
+$color-primary: #222227
+$color-secondary: #2B2B31
+$color-tertiary: #26262C
+$color-font-primary: #ffffff
+$color-font-secondary: #59595D
+$color-font-accent: #F8C778
+$color-filter-active: #ffffff
+$color-filter-inactive: #59595D
+$color-filter-hover: #858588
+$color-selected-item: #3C3C44
+
+
+$animation-transition: .1s ease-in-out
+
+*
+    padding: 0
+    margin: 0
+
+h1, h2, h3, h4, p, span
+    font-family: $font-stack
+    letter-spacing: .1px
+
+
+#main_container
+    display: flex
+    width: 100vw
+    height: 100vh
+    background-color: $color-primary
+
+    .left_screen
+        display: flex
+        width: 70vw
+        height: 100vh
+
+        ul li
+            font-family: $font-stack
+            color: $color-font-primary
+
+    .right_screen
+        display: flex
+        flex-direction: row
+        width: 30vw
+        min-width: 350px
+        height: 100%
+        background-color: $color-secondary
+
+        #catalog_nav
+            display: flex
+            flex-direction: column
+            justify-content: space-around
+            align-items: center
+            height: 100%
+            width: auto
+            background-color: $color-tertiary
+
+            .filter
+                font-size: $font-size-title
+                height: 100%
+                display: flex
+                font-size: 16px
+                font-weight: 400
+                align-items: center
+                cursor: pointer
+                transition: $animation-transition
+
+                svg rect
+                    fill: $color-filter-inactive
+            
+            .active svg rect
+                fill: $color-filter-active
+
+            .filter:hover
+                transition: $animation-transition
+
+                svg rect
+                    fill: $color-filter-hover
+
+            .active:hover
+                transition: $animation-transition
+
+                svg rect
+                    fill: $color-filter-active
+
+            
+
+
+
+        #item_list
+            display: flex
+            flex-direction: row
+            flex-wrap: wrap
+            width: 100%
+            max-height: 100vh
+            overflow-y: scroll
+
+            .card
+                display: flex
+                align-items: center
+                justify-content: flex-start
+                flex-direction: row 
+                height: 150px
+                width: 100%
+                padding: 30px 0px
+                margin: 50px 0px
+                transition: $animation-transition
+            
+            &:hover
+                transition: $animation-transition
+                cursor: pointer
+
+            .img_container
+                z-index: 2
+                display: flex
+                justify-content: center
+                height: auto
+                margin: 0px 10px
+                max-width: 50%
+
+                img
+                    width: 50%
+
+            .infos
+                letter-spacing: 1px
+                z-index: 2
+                transition: $animation-transition  
+
+                h2
+                    font-size: $font-size-subtitle
+                    font-weight: $font-weight-regular
+                    color: $color-font-primary
+                h4
+                    color: $color-font-secondary
+                    font-weight: $font-weight-regular
+                    font-size: $font-size-body
+                p
+                    color: $color-font-accent
+                    font-size: $font-size-title
+                    font-weight: $font-weight-bold
+
+            .selected
+                background-color: $color-selected-item
+
+
+#board_container
+    display: flex
+    justify-content: center
+    align-items: center
+    position: absolute
+    overflow: hidden
+    width: 70vw
+    height: 100%
+
+    #board_renderer
+        width: 100%
+        height: 100%
+
+    canvas
+        outline: none
+            -webkit-tap-highlight-color: rgba(255, 255, 255, 0)
+
+
+
+
+

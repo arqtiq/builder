@@ -1,0 +1,94 @@
+<!DOCTYPE HTML>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Board Builder</title>
+		<link rel="stylesheet" href="main.css">
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/110/three.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+		<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
+	</head>
+	<body>
+		<div id="main_container">
+			<div id="share_popup_container">
+				<div id="share_popup">
+					<div id="close_cross"><img src="assets/images/icons/Icons=Cross.svg"/></div>
+					<div id="popup_image_container"></div>
+					<div id="popup_infos">
+						<h3>Share your board</h3>
+						<div id="share_icon_container">
+							<div class="popup_share_icon"><img src="assets/images/icons/Icon=Discord.svg"/></div>
+							<div class="popup_share_icon"><img src="assets/images/icons/Icon=Messenger.svg"/></div>
+						</div>
+						<div id="copy_link_button"><span>COPY LINK</span></div>
+					</div>
+				</div>
+				<div id="popup_overlay"></div>
+			</div>
+			<div id="board_container">
+				<div id="button_socials">
+					<button id="done_button"><span>DONE</span></button>
+					<button id="share_button"><span>SHARE</span><img src="assets/images/icons/Icons=Share.svg"/></button>
+				</div>
+				<canvas id="board_renderer"></canvas>
+			</div>
+			<div id="catalog_container">
+				<ul class="selected_items" style="display:none;">
+					<span>Selected setup:</span>
+					<li class="selectedDeck">{{ selectedDeck }}</li>
+					<li class="selectedTrucks">{{ selectedTrucks }}</li>
+					<li class="selectedWheels">{{ selectedWheels }}</li>
+					<li class="selectedGrip">{{ selectedGrip }}</li>
+				</ul>
+				<ul class="current_items" style="display:none;">
+					<li class="currentColor">{{ currentColor }}</li>
+					<li class="currentDeck">{{ currentDeck }}</li>
+					<li class="currentTrucks">{{ currentTrucks }}</li>
+					<li class="currentWheels">{{ currentWheels }}</li>
+					<li class="currentGrip">{{ currentGrip }}</li>
+				</ul>
+				<div id="catalog_parts">
+					<catalog-part
+						v-for="filter in filters"
+						:key="filter.name"
+						:filter="filter"
+						@set-filter="setFilter"
+					>
+					</catalog-part>
+				</div>
+				<div id="list_container">
+					<div id="item_list">
+						<catalog-item 
+								v-if="currentFilter === item.category"
+								v-for="item in items"
+								:key="item.name"
+								:item="item"
+								:class="[{current: currentDeck === item.name},{current: currentTrucks === item.name},{current: currentWheels === item.name},{current: currentGrip === item.name}]"
+								@select-item="selectItem"
+								@set-color="setColor">
+						</catalog-item>
+					</div>
+					<div id="buttons_list">
+						<div id="button_decline">
+							<img src="assets/images/icons/Icons=Cross.svg"></img>
+						</div>
+						<div id="button_confirm">
+							<img src="assets/images/icons/Icons=Check.svg"></img>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</body>
+	<script src="js/DB.js"></script>
+	<script src="js/svg-inject.min.js"></script>
+	<script src="js/OrbitControl.js"></script>
+    <script src="js/ObjectControls.js"></script>
+	<script src="js/GLTFLoader.js"></script>
+	<script src="js/lighting.js"></script>
+	<script src="js/boardBuilder.js"></script>
+    <script src="js/boardRenderer.js"></script>
+	<script src="js/vue-app.js"></script>
+</html>

@@ -1,0 +1,374 @@
+$font-stack: "Kanit", sans-serif
+$font-size-body: 16px
+$font-size-body-small: 14px
+$font-size-title: 30px
+$font-size-title-small: 22px
+$font-size-subtitle: 18px
+$font-size-button: 20px
+$font-weight-bold: 500
+$font-weight-regular: 400
+
+
+$color-white: #fff
+$color-lines: #e5e5e5
+$color-black: #000
+$color-background: #f6f6f6
+$color-selection: #fafafa
+$color-grey: #808080
+$color-red: #d02229
+$color-dark-grey: #313131
+$color-light-grey: #c0c0c0
+
+$breakpoint-mobile: 999px
+
+
+$animation-transition: 1s ease-in-out
+$hover-animation-transition: width .5s ease-in-out
+
+*
+    padding: 0
+    margin: 0
+
+h1, h2, h3, h4, p, span, ul, li
+    font-family: $font-stack
+    letter-spacing: .1px
+
+h2
+    font-size: 1em
+    font-weight: 400
+
+
+#main_container
+    width: 100vw
+    height: 100vh
+    background-color: $color-background
+    display: flex
+    flex-direction: row
+    flex-wrap: no-wrap
+    @media screen and ( max-width: $breakpoint-mobile )
+        flex-direction: column
+
+    #board_container
+        width: 70%
+        height: 100%
+        display: flex
+        justify-content: center
+        align-items: center
+        z-index: 1
+        @media screen and ( max-width: $breakpoint-mobile )
+            width: 100%
+            height: 60%
+        
+        #button_socials
+            width: 70%
+            position: absolute
+            bottom: 0
+            display: flex
+            justify-content: center
+            align-items: center
+            font-size: $font-size-button
+
+            #done_button
+                position: relative
+                padding: 10px 40px
+                background-color: $color-black
+                color: $color-white
+                border: 0px
+                outline: none
+                margin-right: 10px
+                margin-bottom: 30px
+                cursor: pointer
+                overflow: hidden
+
+                & span
+                    position: relative
+                    pointer-events: none
+
+                &:before
+                    --size: 0
+                    content: ''
+                    position: absolute
+                    left: var(--x)
+                    top: var(--y)
+                    width: var(--size)
+                    height: var(--size)
+                    background: radial-gradient(circle closest-side, #555555, transparent)
+                    transform: translate(-50%, -50%)
+                    transition: width 0.05s ease, height 0.05s ease
+                
+                &:hover:before
+                    --size: 200px
+            
+            #share_button
+                display: flex
+                align-items: center
+                padding: 10px 30px
+                color: $color-black
+                outline: none
+                border: 0px
+                box-shadow: inset 0 1px 0 0 #c0c0c0, inset -1px 0 0 0 #c0c0c0, inset 0 -1px 0 0 #c0c0c0, inset 1px 0 0 0 #c0c0c0
+                margin-left: 10px
+                margin-bottom: 30px
+                cursor: pointer
+                background-color: rgba(1,1,1,0)
+
+                &:hover
+                    box-shadow: inset 0 3px 0 0 #c0c0c0, inset -3px 0 0 0 #c0c0c0, inset 0 -3px 0 0 #c0c0c0, inset 3px 0 0 0 #c0c0c0
+                    opacity: .8
+
+                span
+                    margin-right: 6px
+
+    
+    canvas
+        outline: none
+        -webkit-tap-highlight-color: rgba(255, 255, 255, 0)
+            
+    #catalog_container
+        width: 30%
+        height: auto
+        max-height: 100%
+        background-color: $color-white
+        overflow: scroll
+        display: flex
+        flex-direction: column
+        z-index: 2
+        @media screen and ( max-width: $breakpoint-mobile )
+            width: auto
+            height: 40%
+            max-width: 100%
+            flex-direction: row
+        
+        .selected_items
+            position: absolute
+            list-style: none
+            text-align: right
+            transform: translateX(-110%)
+            margin-top: 1%
+
+        #catalog_parts
+            width: auto
+            height: 100%
+            display: flex
+            flex-direction: column
+            justify-content: center
+            @media screen and ( max-width: $breakpoint-mobile )
+                flex-direction: row
+
+            .filter
+                width: auto
+                height: auto
+                padding: 40px 0px
+                display: flex
+                justify-content: center
+                align-items: center
+                flex-direction: column
+                @media screen and ( max-width: $breakpoint-mobile )
+                    padding: 0px 40px
+                
+                &:hover
+                    background-color: $color-selection
+
+                span
+                    margin-bottom: 20px
+                
+                svg
+                    width: 80%
+                    @media screen and ( max-width: $breakpoint-mobile )
+                        width: auto
+
+        #list_container
+            display: flex
+            flex-direction: column
+            justify-content: center
+
+            #item_list
+                margin-bottom: 70px
+                display: flex
+                flex-direction: column
+                justify-content: center
+                @media screen and ( max-width: $breakpoint-mobile )
+                    flex-direction: row
+                    height: 100%
+
+                .current
+                    background: $color-selection
+
+                .card
+                    width: auto
+                    height: auto
+                    padding: 40px 0px
+                    display: flex
+                    justify-content: center
+                    align-items: center
+                    flex-direction: column
+                    border-top: 1px solid $color-lines
+                    @media screen and ( max-width: $breakpoint-mobile )
+                        padding: 0px 40px
+                        border-left: 1px solid $color-lines
+                        border-top: 0px
+                        border-bottom: 1px solid $color-lines
+                    
+                    &:last-of-type
+                        border-bottom: 1px solid $color-lines
+                        @media screen and ( max-width: $breakpoint-mobile )
+                            border-right: 1px solid $color-lines
+                    
+                    .img_container
+                        display: flex
+                        justify-content: center
+                        align-items: center
+
+                    img
+                        width: 80%
+                        @media screen and ( max-width: $breakpoint-mobile )
+                            width: auto
+                            max-width: 200px
+                    
+                    #color_input
+                        display: flex
+                        justify-content: center
+                        align-items: center
+                        max-width: 100%
+                        flex-wrap: wrap
+                
+                        .color_picker
+                            cursor: pointer
+                            width: 20px
+                            height: 20px
+                            background-color: red
+                            margin: 10px
+                            border-radius: 50%
+                            box-shadow: 0px 4px 10px 0px rgba(0,0,0,0.1)
+
+                        .current_color
+                            border: 3px solid $color-red
+
+                    .infos
+                        margin-top: 10px
+                        text-align: center
+
+            
+            #buttons_list
+                position: absolute
+                bottom: 0
+                width: 30%
+                background-color: $color-white
+                display: flex
+                flex-direction: row
+                justify-content: center
+                align-items: center
+                border-top: 1px solid $color-lines
+                @media screen and ( max-width: $breakpoint-mobile )
+                    width: 100%
+
+                #button_decline
+                    width: 50%
+                    height: 70px
+                    display: flex
+                    align-items: center
+                    justify-content: center
+                    border-right: 1px solid $color-lines
+
+                #button_confirm
+                    width: 50%
+                    height: 70px
+                    display: flex
+                    align-items: center
+                    justify-content: center
+
+    #share_popup_container
+        width: 100vw
+        height: 100vh
+        position: fixed
+        z-index: 3
+        display: flex
+        justify-content: center
+        align-items: center
+        display: none
+
+        #share_popup
+            display: flex
+            flex-direction: column
+            position: relative
+            z-index: 4
+            width: 20%
+            height: auto
+            background-color: $color-white
+            transition: $animation-transition
+
+            #close_cross
+                display: flex
+                justify-content: center
+                align-items: center
+                width: 20px
+                height: 20px
+                position: absolute
+                right: 0
+                margin: 10px
+                cursor: pointer
+
+                &:hover
+                    opacity: .6
+
+            #popup_image_container
+                width: 100%
+                height: 50%
+                overflow: hidden
+                display: flex
+                justify-content: center
+                align-items: center
+                background-color: $color-selection
+
+                img
+                    max-width: 170%
+
+            #popup_infos
+                display: flex
+                justify-content: center
+                align-items: center
+                flex-direction: column
+                margin-top: 10px
+
+                #share_icon_container
+                    display: flex
+                    flex-direction: row
+                    margin-top: 20px
+
+                    .popup_share_icon
+                        margin: 0px 15px
+
+            .link_copied
+                background-color: #8BDFA3 !important
+                opacity: 1
+
+            #copy_link_button
+                width: 90%
+                padding: 15px 0px
+                background-color: $color-black
+                color: $color-white
+                text-align: center
+                margin-top: 30px
+                margin-bottom: 20px
+                cursor: pointer 
+
+                &:hover
+                    background-color: $color-dark-grey
+
+                span
+                    cursor: pointer
+
+                #dummy_id
+                    display: none
+        
+
+
+        #popup_overlay
+            position: absolute
+            width: 100%
+            height: 100%
+            background-color: rgba(1,1,1,.5)
+
+        
+        
+        
