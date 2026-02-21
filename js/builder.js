@@ -1,3 +1,7 @@
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { TextureLoader } from 'three/src/loaders/TextureLoader.js';
+
 // parts enum
 const Parts = {
 	Deck : "Deck",
@@ -71,8 +75,8 @@ function StateToLink() {
 }
 
 // loaders
-var gltfLoader = new THREE.GLTFLoader();
-var texLoader = new THREE.TextureLoader();
+var gltfLoader = new GLTFLoader();
+var texLoader = new TextureLoader();
 
 // cls
 class LocRot {

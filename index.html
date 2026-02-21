@@ -5,8 +5,15 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Board Builder</title>
 		<link rel="stylesheet" href="main.css">
+        <script type="importmap">
+            {
+                "imports": {
+                    "three": "https://cdn.jsdelivr.net/npm/three@0.183.0/build/three.module.min.js",
+                    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.183.0/examples/jsm/"
+                }
+            }
+        </script>
 		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/110/three.js"></script>
 		<script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
 		<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
 	</head>
@@ -84,11 +91,8 @@
 	</body>
 	<script src="js/DB.js"></script>
 	<script src="js/svg-inject.min.js"></script>
-	<script src="js/OrbitControl.js"></script>
-    <script src="js/ObjectControls.js"></script>
-	<script src="js/GLTFLoader.js"></script>
-	<script src="js/lighting.js"></script>
-	<script src="js/boardBuilder.js"></script>
-    <script src="js/boardRenderer.js"></script>
+	<script type="module" src="js/lighting.js"></script>
+	<script type="module" src="js/builder.js"></script>
+    <script type="module" src="js/renderer.js"></script>
 	<script src="js/vue-app.js"></script>
 </html>

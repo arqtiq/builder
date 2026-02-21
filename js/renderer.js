@@ -1,3 +1,6 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
 // create scene ref in boardBuilder
 Scene = new THREE.Scene();
 
@@ -20,7 +23,7 @@ camera.position.y = 0.5;
 camera.position.z = 1;
 Scene.add(camera);
 
-var controls = new THREE.OrbitControls(camera, renderer.domElement);
+var controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.1;
 controls.enableZoom = true;
